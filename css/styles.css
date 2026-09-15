@@ -668,7 +668,7 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); }
 
 .avis-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: 1.75rem;
   max-width: 1020px;
   margin: 0 auto;
