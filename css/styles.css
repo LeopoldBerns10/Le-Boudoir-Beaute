@@ -786,6 +786,41 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); }
 }
 .tarifs-group-title:first-child { margin-top: 0; }
 
+/* ---- FAQ (accordéon natif <details>/<summary>, sans JS) ---- */
+.faq-wrap { max-width: 720px; margin: 0 auto; border-top: 1px solid var(--border); }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem .25rem;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--navy);
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  transition: transform var(--ease);
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-answer { padding: 0 .25rem 1.25rem; font-size: .9rem; line-height: 1.75; max-width: 640px; }
+.faq-answer a { color: var(--gold); text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .faq-item summary { font-size: 1rem; padding: 1rem .15rem; gap: 1rem; }
+  .faq-answer { padding: 0 .15rem 1rem; }
+}
+
 /* ---- Galerie ----
    Effet masonry : 1 photo sur 3 en grand (span 2x2) pour un rendu plus vivant.
    Le recadrage object-fit:cover centre par défaut — sur les photos "grandes" (portrait,
