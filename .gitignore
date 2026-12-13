@@ -2,3 +2,7 @@
 Thumbs.db
 *.log
 node_modules/
+
+# Documents de consigne et archives de livraison (pas du contenu du site)
+*.zip
+MAJ-*.md
